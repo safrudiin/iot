@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IoT Lamp Control</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to bottom,#000000,#001f5c);
+}
+
+.container{
+    width:350px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    color:white;
+    box-shadow:0 0 20px rgba(0,0,0,.5);
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+#status{
+    font-size:22px;
+    margin:20px 0;
+    color:#00ff88;
+}
+
+button{
+    width:120px;
+    padding:15px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.on{
+    background:#00c853;
+    color:white;
+}
+
+.off{
+    background:#d50000;
+    color:white;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.lamp{
+    font-size:80px;
+    margin:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Kontrol Lampu IoT</h1>
+
+    <div class="lamp" id="lamp">💡</div>
+
+    <div id="status">Lampu Mati</div>
+
+    <button class="on" onclick="lampOn()">ON</button>
+    <button class="off" onclick="lampOff()">OFF</button>
+</div>
+
+<script>
+
+const ipESP="http://192.168.1.100";
+
+function lampOn(){
+    document.getElementById("status").innerHTML="Lampu Menyala";
+    document.getElementById("lamp").style.filter="drop-shadow(0 0 20px yellow)";
+
+    fetch(ipESP+"/on")
+    .then(res=>console.log("ON"))
+    .catch(err=>console.log(err));
+}
+
+function lampOff(){
+    document.getElementById("status").innerHTML="Lampu Mati";
+    document.getElementById("lamp").style.filter="none";
+
+    fetch(ipESP+"/off")
+    .then(res=>console.log("OFF"))
+    .catch(err=>console.log(err));
+}
+
+</script>
+
+</body>
+</html>
